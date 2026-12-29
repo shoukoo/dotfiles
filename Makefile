@@ -18,6 +18,7 @@ sync:
 	mkdir -p ~/.config/ghostty
 	mkdir -p ~/.config/nix
 	mkdir -p ~/.config/aerospace
+	mkdir -p ~/.config/rex
 
 	[ -d ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions ] || git clone https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
 	[ -d ~/.oh-my-zsh/custom/plugins/zsh-history-substring-search ] || git clone https://github.com/zsh-users/zsh-history-substring-search ~/.oh-my-zsh/custom/plugins/zsh-history-substring-search
@@ -37,6 +38,7 @@ sync:
 	[ -f  ~/.config/ghostty/config ] || ln -s $(PWD)/ghostty ~/.config/ghostty/config
 	[ -f  ~/.config/nix/flake.nix ] || ln -s $(PWD)/flake.nix ~/.config/nix/flake.nix
 	[ -f  ~/.config/aerospace/aerospace.toml ] || ln -s $(PWD)/aerospace.toml ~/.config/aerospace/aerospace.toml
+	[ -f  ~/.config/rex/init.lua ] || ln -s $(PWD)/rex.lua ~/.config/rex/init.lua
 
 	# go
 	# go install github.com/justjanne/powerline-go@bedd965
@@ -64,5 +66,6 @@ clean:
 	rm -f ~/.gitignore
 	rm -f ~/.config/ghostty/config
 	rm -f ~/.config/aerospace
+	rm -f ~/.config/rex/init.lua
 
 .PHONY: all clean sync build run kill
