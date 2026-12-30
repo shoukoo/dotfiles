@@ -14,17 +14,6 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
   { "vimwiki/vimwiki" },
 
-  -- Copilot
-  {
-    "zbirenbaum/copilot.lua",
-    config = function()
-      require("copilot").setup({
-        suggestion = { enabled = false },
-        panel = { enabled = false },
-      })
-    end
-  },
-
   {
     "folke/trouble.nvim",
     opts = {}, -- for default options, refer to the configuration section for custom setup.
@@ -62,13 +51,6 @@ require("lazy").setup({
       },
     },
   },
-  {
-    "zbirenbaum/copilot-cmp",
-    config = function()
-      require("copilot_cmp").setup()
-    end
-  },
-
   { "nvim-lua/plenary.nvim" },
   {
     "ellisonleao/gruvbox.nvim",
@@ -277,7 +259,6 @@ require("lazy").setup({
           behavior = cmp.ConfirmBehavior.Insert,
         },
         sources = {
-          { name = "copilot", group_index = 1 },
           { name = 'nvim_lsp' },
           { name = "luasnip", keyword_length = 2 },
           { name = "buffer",  keyword_length = 5 },
